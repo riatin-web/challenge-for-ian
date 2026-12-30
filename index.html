@@ -64,7 +64,7 @@
   .mode .mi{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--violet)}
   .mode.sel{border-color:var(--yellow);background:rgba(253,224,71,.1)}
   .mode.sel .mi{color:var(--yellow)}
-  .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .chip{padding:11px 4px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid transparent;
     font-size:14px;font-weight:600;color:var(--dim)}
   .chip.sel{border-color:var(--violet);background:rgba(167,139,250,.16);color:#fff}
@@ -194,17 +194,16 @@
     <div class="card">
       <p class="lbl">Nivel</p>
       <div class="levels">
-        <button class="chip" data-level="1">Fácil</button>
-        <button class="chip" data-level="2">Medio</button>
-        <button class="chip" data-level="3">Difícil</button>
-        <button class="chip sel" data-level="mix">Mezcla</button>
+        <button class="chip sel" data-level="facil">Fácil · 10 s</button>
+        <button class="chip" data-level="medio">Medio · 6 s</button>
+        <button class="chip" data-level="experto">Experto · 4 s</button>
       </div>
     </div>
 
     <div class="rec"><span class="star">★</span> Récord <b id="homeBest">0</b>/10 &nbsp;·&nbsp; Racha <b id="homeStreak">0</b></div>
 
     <button id="play" class="cta">Jugar</button>
-    <p class="hint">10 palabras · 5 segundos cada una · 1 punto por acierto</p>
+    <p class="hint" id="hint">10 palabras · 10 segundos cada una · 1 punto por acierto</p>
 
     <div class="install"><button id="openInstall">Cómo añadirla a la pantalla de inicio</button></div>
   </section>
@@ -220,7 +219,7 @@
     <div class="dots" id="dots"></div>
     <div class="timerRow">
       <div class="timerTrack"><div id="timerBar"></div></div>
-      <div id="tnum">5</div>
+      <div id="tnum">10</div>
     </div>
     <div class="qWrap">
       <div class="qLabel" id="qLabel">¿Dónde va la tilde?</div>
@@ -246,7 +245,7 @@
     </div>
     <div class="actions">
       <button id="again" class="cta">Otra tanda</button>
-      <button id="toHome" class="ghost">Inicio</button>
+      <button id="toHome" class="ghost">Cambiar nivel</button>
     </div>
   </section>
 </div>
@@ -274,7 +273,11 @@
 <script>
 "use strict";
 var WORDS = [{"w": "corazón", "syl": ["co", "ra", "zón"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "balón", "syl": ["ba", "lón"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "camión", "syl": ["ca", "mión"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "avión", "syl": ["a", "vión"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "canción", "syl": ["can", "ción"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "jamón", "syl": ["ja", "món"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "ratón", "syl": ["ra", "tón"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "botón", "syl": ["bo", "tón"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "melón", "syl": ["me", "lón"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "pantalón", "syl": ["pan", "ta", "lón"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "compás", "syl": ["com", "pás"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "inglés", "syl": ["in", "glés"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "francés", "syl": ["fran", "cés"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "autobús", "syl": ["au", "to", "bús"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "país", "syl": ["pa", "ís"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "bebé", "syl": ["be", "bé"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "café", "syl": ["ca", "fé"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "sofá", "syl": ["so", "fá"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "mamá", "syl": ["ma", "má"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "menú", "syl": ["me", "nú"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "jabalí", "syl": ["ja", "ba", "lí"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "alemán", "syl": ["a", "le", "mán"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "capitán", "syl": ["ca", "pi", "tán"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "volcán", "syl": ["vol", "cán"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "sartén", "syl": ["sar", "tén"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "almacén", "syl": ["al", "ma", "cén"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "también", "syl": ["tam", "bién"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "sillón", "syl": ["si", "llón"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "cajón", "syl": ["ca", "jón"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "calcetín", "syl": ["cal", "ce", "tín"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "jardín", "syl": ["jar", "dín"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "delfín", "syl": ["del", "fín"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "campeón", "syl": ["cam", "pe", "ón"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "balcón", "syl": ["bal", "cón"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "limón", "syl": ["li", "món"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "estación", "syl": ["es", "ta", "ción"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "dirección", "syl": ["di", "rec", "ción"], "stress": 2, "cat": "aguda", "lvl": 3}, {"w": "habitación", "syl": ["ha", "bi", "ta", "ción"], "stress": 3, "cat": "aguda", "lvl": 3}, {"w": "ilusión", "syl": ["i", "lu", "sión"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "emoción", "syl": ["e", "mo", "ción"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "pared", "syl": ["pa", "red"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "papel", "syl": ["pa", "pel"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "reloj", "syl": ["re", "loj"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "nariz", "syl": ["na", "riz"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "verdad", "syl": ["ver", "dad"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "feliz", "syl": ["fe", "liz"], "stress": 1, "cat": "aguda", "lvl": 1}, {"w": "ciudad", "syl": ["ciu", "dad"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "arroz", "syl": ["a", "rroz"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "amistad", "syl": ["a", "mis", "tad"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "ajedrez", "syl": ["a", "je", "drez"], "stress": 2, "cat": "aguda", "lvl": 3}, {"w": "ordenador", "syl": ["or", "de", "na", "dor"], "stress": 3, "cat": "aguda", "lvl": 2}, {"w": "disfraz", "syl": ["dis", "fraz"], "stress": 1, "cat": "aguda", "lvl": 2}, {"w": "caracol", "syl": ["ca", "ra", "col"], "stress": 2, "cat": "aguda", "lvl": 2}, {"w": "árbol", "syl": ["ár", "bol"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "azúcar", "syl": ["a", "zú", "car"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "lápiz", "syl": ["lá", "piz"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "cárcel", "syl": ["cár", "cel"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "césped", "syl": ["cés", "ped"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "difícil", "syl": ["di", "fí", "cil"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "fácil", "syl": ["fá", "cil"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "móvil", "syl": ["mó", "vil"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "túnel", "syl": ["tú", "nel"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "ángel", "syl": ["án", "gel"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "frágil", "syl": ["frá", "gil"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "carácter", "syl": ["ca", "rác", "ter"], "stress": 1, "cat": "llana", "lvl": 3}, {"w": "líder", "syl": ["lí", "der"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "trébol", "syl": ["tré", "bol"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "débil", "syl": ["dé", "bil"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "útil", "syl": ["ú", "til"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "hábil", "syl": ["há", "bil"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "álbum", "syl": ["ál", "bum"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "fútbol", "syl": ["fút", "bol"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "cráter", "syl": ["crá", "ter"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "dócil", "syl": ["dó", "cil"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "imbécil", "syl": ["im", "bé", "cil"], "stress": 1, "cat": "llana", "lvl": 3}, {"w": "almíbar", "syl": ["al", "mí", "bar"], "stress": 1, "cat": "llana", "lvl": 3}, {"w": "huésped", "syl": ["hués", "ped"], "stress": 0, "cat": "llana", "lvl": 3}, {"w": "réptil", "syl": ["rép", "til"], "stress": 0, "cat": "llana", "lvl": 2}, {"w": "casa", "syl": ["ca", "sa"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "mesa", "syl": ["me", "sa"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "libro", "syl": ["li", "bro"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "perro", "syl": ["pe", "rro"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "gato", "syl": ["ga", "to"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "ventana", "syl": ["ven", "ta", "na"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "camino", "syl": ["ca", "mi", "no"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "amigo", "syl": ["a", "mi", "go"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "pelota", "syl": ["pe", "lo", "ta"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "mochila", "syl": ["mo", "chi", "la"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "cuchara", "syl": ["cu", "cha", "ra"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "zapato", "syl": ["za", "pa", "to"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "montaña", "syl": ["mon", "ta", "ña"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "mañana", "syl": ["ma", "ña", "na"], "stress": 1, "cat": "llana", "lvl": 1}, {"w": "joven", "syl": ["jo", "ven"], "stress": 0, "cat": "llana", "lvl": 1}, {"w": "camiseta", "syl": ["ca", "mi", "se", "ta"], "stress": 2, "cat": "llana", "lvl": 1}, {"w": "escuela", "syl": ["es", "cue", "la"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "cuaderno", "syl": ["cua", "der", "no"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "tijeras", "syl": ["ti", "je", "ras"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "examen", "syl": ["e", "xa", "men"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "resumen", "syl": ["re", "su", "men"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "bolsillo", "syl": ["bol", "si", "llo"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "paraguas", "syl": ["pa", "ra", "guas"], "stress": 1, "cat": "llana", "lvl": 2}, {"w": "origen", "syl": ["o", "ri", "gen"], "stress": 1, "cat": "llana", "lvl": 3}, {"w": "caracteres", "syl": ["ca", "rac", "te", "res"], "stress": 2, "cat": "llana", "lvl": 3}, {"w": "teléfono", "syl": ["te", "lé", "fo", "no"], "stress": 1, "cat": "esdrujula", "lvl": 1}, {"w": "música", "syl": ["mú", "si", "ca"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "plátano", "syl": ["plá", "ta", "no"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "pájaro", "syl": ["pá", "ja", "ro"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "lámpara", "syl": ["lám", "pa", "ra"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "cámara", "syl": ["cá", "ma", "ra"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "número", "syl": ["nú", "me", "ro"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "sílaba", "syl": ["sí", "la", "ba"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "sábado", "syl": ["sá", "ba", "do"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "árboles", "syl": ["ár", "bo", "les"], "stress": 0, "cat": "esdrujula", "lvl": 1}, {"w": "máquina", "syl": ["má", "qui", "na"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "brújula", "syl": ["brú", "ju", "la"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "águila", "syl": ["á", "gui", "la"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "pétalo", "syl": ["pé", "ta", "lo"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "semáforo", "syl": ["se", "má", "fo", "ro"], "stress": 1, "cat": "esdrujula", "lvl": 2}, {"w": "bolígrafo", "syl": ["bo", "lí", "gra", "fo"], "stress": 1, "cat": "esdrujula", "lvl": 2}, {"w": "espátula", "syl": ["es", "pá", "tu", "la"], "stress": 1, "cat": "esdrujula", "lvl": 2}, {"w": "brócoli", "syl": ["bró", "co", "li"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "miércoles", "syl": ["miér", "co", "les"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "código", "syl": ["có", "di", "go"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "átomo", "syl": ["á", "to", "mo"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "ángulo", "syl": ["án", "gu", "lo"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "cálido", "syl": ["cá", "li", "do"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "húmedo", "syl": ["hú", "me", "do"], "stress": 0, "cat": "esdrujula", "lvl": 2}, {"w": "termómetro", "syl": ["ter", "mó", "me", "tro"], "stress": 1, "cat": "esdrujula", "lvl": 3}, {"w": "micrófono", "syl": ["mi", "cró", "fo", "no"], "stress": 1, "cat": "esdrujula", "lvl": 3}, {"w": "oxígeno", "syl": ["o", "xí", "ge", "no"], "stress": 1, "cat": "esdrujula", "lvl": 3}, {"w": "espíritu", "syl": ["es", "pí", "ri", "tu"], "stress": 1, "cat": "esdrujula", "lvl": 3}, {"w": "régimen", "syl": ["ré", "gi", "men"], "stress": 0, "cat": "esdrujula", "lvl": 3}];
-var TIME_MS = 5000;
+var LEVELS = {
+  facil: { label:"Fácil", seconds:10 },
+  medio: { label:"Medio", seconds:6 },
+  experto: { label:"Experto", seconds:4 }
+};
 var TOTAL = 10;
 var ACC = {a:"á",e:"é",i:"í",o:"ó",u:"ú"};
 var STRIP = {"á":"a","é":"e","í":"i","ó":"o","ú":"u","ü":"u"};
@@ -335,10 +338,19 @@ function lsGet(k, def){
 function lsSet(k, v){
   try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ mem[k] = v; }
 }
-var K_REC = "tildes.v1.record", K_RECENT = "tildes.v1.recent";
+var K_REC = "tildes.v2.records", K_RECENT = "tildes.v1.recent";
+function getRecord(level){
+  var records = lsGet(K_REC, {});
+  return records[level] || {best:0, bestStreak:0, rounds:0};
+}
+function saveRecord(level, record){
+  var records = lsGet(K_REC, {});
+  records[level] = record;
+  lsSet(K_REC, records);
+}
 
 /* ---------------- estado ---------------- */
-var S = { mode:1, level:"mix", queue:[], i:0, score:0, streak:0, bestStreak:0,
+var S = { mode:1, level:"facil", timeMs:10000, queue:[], i:0, score:0, streak:0, bestStreak:0,
           fails:[], answered:true, deadline:0, raf:0, cur:null, results:[] };
 
 var $ = function(id){ return document.getElementById(id); };
@@ -381,8 +393,8 @@ function soundBad(){ var c = audio(); if(!c) return; var t = c.currentTime;
 function buzz(p){ if (navigator.vibrate) { try { navigator.vibrate(p); } catch(e){} } }
 
 /* ---------------- banco de palabras ---------------- */
-function pickWords(level){
-  var pool = WORDS.filter(function(w){ return level === "mix" || w.lvl === Number(level); });
+function pickWords(){
+  var pool = WORDS.slice();
   var recent = lsGet(K_RECENT, []);
   var buckets = {aguda:[], llana:[], esdrujula:[]};
   pool.forEach(function(w){ buckets[w.cat].push(w); });
@@ -405,7 +417,8 @@ function pickWords(level){
 
 /* ---------------- ronda ---------------- */
 function startRound(){
-  S.queue = pickWords(S.level);
+  S.queue = pickWords();
+  S.timeMs = LEVELS[S.level].seconds * 1000;
   S.i = 0; S.score = 0; S.streak = 0; S.bestStreak = 0; S.fails = []; S.results = [];
   el.scorePill.textContent = "0 pts";
   el.streakPill.textContent = "Racha 0";
@@ -478,11 +491,11 @@ function renderWord(){
 
 /* ---------------- temporizador ---------------- */
 function startTimer(){
-  S.deadline = performance.now() + TIME_MS;
+  S.deadline = performance.now() + S.timeMs;
   el.bar.style.width = "100%";
   el.bar.className = "";
   el.tnum.className = "";
-  el.tnum.textContent = "5";
+  el.tnum.textContent = String(S.timeMs / 1000);
   if (S.raf) cancelAnimationFrame(S.raf);
   S.raf = requestAnimationFrame(tick);
 }
@@ -490,7 +503,7 @@ function tick(){
   if (S.answered) return;
   var left = S.deadline - performance.now();
   if (left <= 0){ timeout(); return; }
-  el.bar.style.width = (left / TIME_MS * 100) + "%";
+  el.bar.style.width = (left / S.timeMs * 100) + "%";
   var low = left <= 2000;
   el.bar.className = low ? "low" : "";
   el.tnum.className = low ? "low" : "";
@@ -565,12 +578,12 @@ function next(){
 
 /* ---------------- fin de tanda ---------------- */
 function endRound(){
-  var rec = lsGet(K_REC, {best:0, bestStreak:0, rounds:0});
+  var rec = getRecord(S.level);
   var newBest = S.score > rec.best;
   rec.rounds = (rec.rounds || 0) + 1;
   if (newBest) rec.best = S.score;
   if (S.bestStreak > (rec.bestStreak || 0)) rec.bestStreak = S.bestStreak;
-  lsSet(K_REC, rec);
+  saveRecord(S.level, rec);
 
   $("resScore").textContent = S.score;
   var filled = S.score >= 9 ? 3 : (S.score >= 7 ? 2 : (S.score >= 5 ? 1 : 0));
@@ -582,7 +595,7 @@ function endRound(){
   else if (S.score >= 4) msg = "Vas bien. Repasa las que se han escapado.";
   else msg = "Toca practicar un poco más. ¡Otra tanda!";
   $("resMsg").textContent = msg;
-  $("resRec").textContent = (newBest ? "¡Récord nuevo! " + rec.best + "/10" : "Récord: " + rec.best + "/10") +
+  $("resRec").textContent = (newBest ? "¡Récord nuevo de " + LEVELS[S.level].label + "! " + rec.best + "/10" : "Récord " + LEVELS[S.level].label + ": " + rec.best + "/10") +
     " · Racha máxima: " + (rec.bestStreak || 0);
 
   var list = $("resFails");
@@ -609,9 +622,10 @@ function endRound(){
 
 /* ---------------- inicio / ajustes ---------------- */
 function refreshHome(){
-  var rec = lsGet(K_REC, {best:0, bestStreak:0});
+  var rec = getRecord(S.level);
   $("homeBest").textContent = rec.best || 0;
   $("homeStreak").textContent = rec.bestStreak || 0;
+  $("hint").textContent = "10 palabras · " + LEVELS[S.level].seconds + " segundos cada una · 1 punto por acierto";
 }
 document.querySelectorAll(".mode").forEach(function(b){
   b.addEventListener("click", function(){
@@ -625,6 +639,7 @@ document.querySelectorAll(".chip").forEach(function(b){
     document.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("sel"); });
     b.classList.add("sel");
     S.level = b.dataset.level;
+    refreshHome();
   });
 });
 $("play").addEventListener("click", function(){ audio(); startRound(); });
